@@ -53,6 +53,8 @@ import '@fontsource-variable/manrope'
 import '@lichess-org/chessground/assets/chessground.base.css'
 import './styles.css'
 
+const macOS = navigator.userAgent.includes('Macintosh')
+
 const sections: [Page, LucideIcon][] = [
   ['Home', House],
   ['Library', LibraryBig],
@@ -82,7 +84,7 @@ function Nav() {
   ))
   return (
     <aside className="sidebar">
-      <div className="brand">
+      <div className="brand" data-tauri-drag-region={macOS}>
         <button className="brand-logo" title="ReChess home" onClick={() => navigate('Home')}>
           <img alt="" src="/icon.svg" />
           <b>ReChess</b>
@@ -218,7 +220,11 @@ function Shell() {
   return (
     <MotionConfig reducedMotion={settings.motion ? 'user' : 'always'}>
       <Tooltip.Provider delayDuration={450}>
-        <div className={`app ${settings.compact ? 'compact' : ''} ${expanded ? 'expanded' : ''}`}>
+        <div
+          data-macos={macOS || undefined}
+          className={`app ${settings.compact ? 'compact' : ''} ${expanded ? 'expanded' : ''}`}
+        >
+          {macOS && <div className="window-drag" data-tauri-drag-region />}
           {!expanded && <Nav />}
           <main>
             {page === 'Home' ? (

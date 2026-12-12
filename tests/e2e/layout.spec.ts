@@ -66,3 +66,26 @@ test('alternate pieces, light theme and accessible settings persist', async ({ p
   await expect(button(page, 'Start review')).toBeInViewport()
   await capture(page, 'compact-overview')
 })
+
+test.describe('macOS window controls', () => {
+  test.use({ userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15' })
+
+  test('traffic lights have room in each navigation mode', async ({ page, desktop }) => {
+    const brand = page.locator('.brand button:visible').first()
+    await expect(page.locator('.window-drag[data-tauri-drag-region]')).toBeVisible()
+    expect((await brand.boundingBox())!.y).toBeGreaterThanOrEqual(52)
+    await button(page, 'Collapse navigation').click()
+    await expect(button(page, 'Expand navigation')).toBeVisible()
+    expect((await page.locator('.sidebar').boundingBox())!.width).toBeGreaterThanOrEqual(90)
+    expect((await brand.boundingBox())!.y).toBeGreaterThanOrEqual(52)
+    await page.setViewportSize({ width: 800, height: 600 })
+    expect((await brand.boundingBox())!.y).toBeGreaterThanOrEqual(52)
+    await expect(button(page, 'Engine and storage settings')).toBeInViewport({ ratio: 1 })
+    await button(page, 'Analysis').click()
+    await button(page, 'Focus mode').click()
+    await expect(page.locator('.sidebar')).toBeHidden()
+    expect((await page.locator('.workspace-title h1').boundingBox())!.x).toBeGreaterThanOrEqual(90)
+    await button(page, 'Exit focus mode').click()
+    expect(desktop.requests).toEqual([])
+  })
+})

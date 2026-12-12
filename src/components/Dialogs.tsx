@@ -137,7 +137,7 @@ export function ImportDialog() {
         setReview(auto)
       }
       if (url) {
-        const found = get().library.find((s) => s.link === url.link || s.archiveUrl === url.link)
+        const found = get().library.find((s) => s.link === url.link)
         if (found) {
           await openGame(found.id)
           return

@@ -1,6 +1,6 @@
 # ReChess
 
-A free, open-source, offline-first desktop app for reviewing, analyzing, and practicing chess games locally on your own computer.
+A free, open-source, offline-first desktop app for reviewing, analyzing, and practicing chess games locally on Linux and macOS (x86_64 and ARM64).
 
 ![ReChess Game Review](docs/review.png)
 
@@ -32,7 +32,7 @@ ReChess publishes its scoring model directly in [`src/lib/scoring.ts`](src/lib/s
 ## Architecture
 
 - **Frontend**: React 19, TypeScript (strict), Vite, Tailwind CSS, Radix UI, Motion, Lucide, Chessground, `chessops`, Zustand
-- **Native layer (Rust / Tauri 2)**: Stockfish sidecar & custom UCI process management (`src-tauri/src/engine.rs`), constrained Chess.com/Lichess HTTP importer with strict offline enforcement (`src-tauri/src/network.rs`), SQLite migrations & pre-upgrade safety snapshots (`src-tauri/src/snapshot.rs`), single-instance `.pgn` handling, and rolling daily backups (`src-tauri/src/lib.rs`)
+- **Native layer (Rust / Tauri 2)**: Stockfish sidecar & custom UCI process management (`src-tauri/src/engine.rs`), constrained Chess.com/Lichess HTTP importer with strict offline enforcement (`src-tauri/src/network.rs`), SQLite game library (`src-tauri/src/snapshot.rs`), single-instance `.pgn` handling, and rolling daily backups (`src-tauri/src/main.rs`)
 
 ## Development
 

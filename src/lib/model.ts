@@ -58,7 +58,6 @@ export type Game = {
   id: string
   source: Source
   link?: string
-  archiveUrl?: string
   white: Player
   black: Player
   date: string

@@ -15,7 +15,7 @@ const root = mkdtempSync(join(tmpdir(), 'rechess-smoke-'))
 const id = 'app.rechess.desktop'
 const fixture = join(root, 'miniature.pgn')
 const config = join(root, 'config')
-const database = join(config, id, 'rechess.db')
+const database = join(config, id, 'library.db')
 const runtime = join(root, 'run')
 mkdirSync(runtime, { mode: 0o700 })
 writeFileSync(

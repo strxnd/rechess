@@ -90,7 +90,9 @@ test('resume an interrupted archive without fetching completed months', async ({
       interrupted = true
       throw new Error('Connection interrupted')
     }
-    const url = 'https://www.chess.com/game/live/' + (req.month === '2026/01' ? 123 : 456)
+    const url =
+      'https://www.chess.com/game/live/ae441c1e-8b7f-11ed-b5e4-78ac4409f' +
+      (req.month === '2026/01' ? '123' : '456')
     const pgn = '[Link "' + url + '"]\n[White "Tourist"]\n\n1. d4 d5 1-0'
     return { body: JSON.stringify({ games: [{ url, pgn, rules: 'chess', end_time: 1 }] }) }
   }

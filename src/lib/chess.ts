@@ -161,7 +161,7 @@ export function gameLink(input: string) {
     .replace(/^https?:\/\//i, '')
     .replace(/^www\./i, '')
   const chess = raw.match(
-    /^chess\.com\/(?:analysis\/)?game\/(live|daily)\/(\d+|[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12})(?:[/?#]|$)/i,
+    /^chess\.com\/(?:analysis\/)?game\/(live|daily)\/([a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12})(?:[/?#]|$)/i,
   )
   if (chess)
     return {
@@ -174,7 +174,7 @@ export function gameLink(input: string) {
   )
   if (li) return { source: 'Lichess' as const, id: li[1], link: 'https://lichess.org/' + li[1] }
 }
-function importGame(parsed: PgnGame<PgnNodeData>, via?: Source, original?: string, url?: string) {
+function importGame(parsed: PgnGame<PgnNodeData>, via?: Source, original?: string) {
   const h = parsed.headers
   const get = (key: string) => {
     const v = h.get(key)
@@ -185,9 +185,7 @@ function importGame(parsed: PgnGame<PgnNodeData>, via?: Source, original?: strin
     throw new Error('Only standard chess games are supported.')
   const initial = fenOf(pos)
   position(initial)
-  const archiveUrl = url ? gameLink(url)?.link : undefined
-  const lookup =
-    gameLink(get('Link')) ?? gameLink(get('Site')) ?? (archiveUrl ? gameLink(archiveUrl) : undefined)
+  const lookup = gameLink(get('Link')) ?? gameLink(get('Site'))
   const source = via ?? lookup?.source ?? 'PGN'
   const study = studySchema.parse({})
   const control = get('TimeControl')
@@ -253,7 +251,6 @@ function importGame(parsed: PgnGame<PgnNodeData>, via?: Source, original?: strin
     id,
     source,
     link: lookup?.link,
-    archiveUrl,
     initial,
     moves,
     pgn: original ?? makePgn(parsed),
@@ -341,7 +338,7 @@ function validateText(text: string) {
   }
   if (depth !== 0) throw new Error('Unbalanced variation in PGN.')
 }
-export function readGames(raw: string, source?: Source, url?: string) {
+export function readGames(raw: string, source?: Source) {
   const text = raw.replace(/^\uFEFF/, '').trim()
   const errors: string[] = []
   const games: RecordGame[] = []
@@ -363,7 +360,7 @@ export function readGames(raw: string, source?: Source, url?: string) {
           if (error) errors.push('This PGN is too complex to import.')
           else {
             try {
-              games.push(importGame(parsed, source, section, url))
+              games.push(importGame(parsed, source, section))
             } catch (e) {
               errors.push(message(e))
             }

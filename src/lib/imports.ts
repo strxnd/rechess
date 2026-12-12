@@ -122,7 +122,7 @@ export async function importOnline(
         : games
     ).slice(0, remaining)
     if (selected.length) {
-      const records = selected.flatMap((entry) => readGames(entry.pgn!, 'Chess.com', entry.url).games)
+      const records = selected.flatMap((entry) => readGames(entry.pgn!, 'Chess.com').games)
       if (records.length) await receive(records, 'Read ' + key.replace('/', '-'))
       remaining -= records.length
       if (url || remaining <= 0) break

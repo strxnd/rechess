@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import {
   Eye,
-  BookOpen,
   Bot,
   ChevronRight,
   CircleStop,
@@ -13,7 +12,6 @@ import {
   Play,
   Plus,
   Settings2,
-  Sparkles,
   Star,
   X,
 } from 'lucide-react'
@@ -509,20 +507,5 @@ export function Analysis({
         )}
       </div>
     </>
-  )
-}
-export function BookCallout({ game }: { game: RecordGame['game'] }) {
-  return (
-    <button
-      className="book-callout"
-      onClick={() => {
-        updateStudy({ ply: game.lastBook })
-        openModal('game')
-      }}
-    >
-      <BookOpen />
-      {game.opening}
-      <Sparkles />
-    </button>
   )
 }

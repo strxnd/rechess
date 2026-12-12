@@ -88,11 +88,7 @@ pub async fn choose_resource(app: AppHandle, engine: bool, reset: bool) -> Respo
 fn bundled_engine() -> Response<PathBuf> {
     let bin = std::env::current_exe().map_err(|e| e.to_string())?;
     let folder = bin.parent().ok_or("Missing application folder")?;
-    Ok(folder.join(if cfg!(windows) {
-        "rechess-stockfish.exe"
-    } else {
-        "rechess-stockfish"
-    }))
+    Ok(folder.join("rechess-stockfish"))
 }
 
 #[derive(Deserialize, Clone)]
@@ -170,13 +166,7 @@ impl Drop for Process {
 
 impl Process {
     fn start(path: &Path, resources: Resources) -> Response<Self> {
-        let mut cmd = Command::new(path);
-        #[cfg(windows)]
-        {
-            use std::os::windows::process::CommandExt;
-            cmd.creation_flags(0x08000000);
-        }
-        let mut child = cmd
+        let mut child = Command::new(path)
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .stderr(Stdio::null())

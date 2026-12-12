@@ -74,7 +74,7 @@ describe('reviewing a variation', () => {
     expect(lineStatus(repeat.game.initial, repeat.game.moves)?.reason).toBe('threefold repetition')
     expect(lineStatus('7k/8/8/8/8/8/8/R4K2 w - - 100 59', [])?.reason).toBe('fifty-move rule')
   })
-  it('preserves exact original game text and accepts both modern and legacy provider IDs', () => {
+  it('preserves exact original game text and recognizes provider IDs', () => {
     const raw =
       '[Event "Test with notes"]\n[Site "https://lichess.org/game/1a2B3CdE"]\n\n1. e4    {my notes\n\ncontinue} e5  1-0'
     const first = readGames(raw, 'Lichess').games[0]
@@ -83,10 +83,8 @@ describe('reviewing a variation', () => {
     const chess = readGames(
       '[Link "https://www.chess.com/game/live/ae441c1e-8b7f-11ed-b5e4-78ac4409ff3c"]\n\n1. e4 e5 1-0',
       'Chess.com',
-      'https://www.chess.com/game/live/12345',
     ).games[0]
     expect(chess.game.id).toContain('ae441c1e-')
-    expect(chess.game.archiveUrl).toContain('12345')
     expect(atPly(chess.game, 1)).toBe(atPly(first.game, 1))
   })
   it('reports truncated scores and ignores move-like text in comments', () => {

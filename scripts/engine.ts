@@ -4,7 +4,6 @@ import {
   existsSync,
   mkdtempSync,
   writeFileSync,
-  readdirSync,
   copyFileSync,
   chmodSync,
   rmSync,
@@ -23,16 +22,7 @@ const builds: Record<string, [string, string]> = {
     'linux-arm64',
     'fe26cfd1d9db4c8af3d21e24d9ff34cacb31c1f940085a7583da11796f2bac01',
   ],
-  'x86_64-pc-windows-msvc': [
-    'windows-x86-64',
-    '3c8bf1f9ea66a09350a40df4f632288285ac206d99f33ab5842c408fc30b48a7',
-  ],
-  'aarch64-pc-windows-msvc': [
-    'windows-arm64',
-    '8372ad3f0d7276deb2c70f801f541ec7db463219fc6d9c7592864e542aa4f401',
-  ],
 }
-builds['x86_64-pc-windows-gnu'] = builds['x86_64-pc-windows-msvc']
 for (const arch of ['aarch64', 'x86_64'])
   builds[arch + '-apple-darwin'] = [
     'macos',
@@ -41,21 +31,18 @@ for (const arch of ['aarch64', 'x86_64'])
 const arch = process.arch === 'x64' ? 'x86_64' : process.arch === 'arm64' ? 'aarch64' : undefined
 const platforms: Record<string, string> = {
   linux: 'unknown-linux-gnu',
-  win32: 'pc-windows-msvc',
   darwin: 'apple-darwin',
 }
 const suffix = platforms[process.platform]
 const host = process.env.TAURI_ENV_TARGET_TRIPLE ?? (arch && suffix ? arch + '-' + suffix : undefined)
-if (!host || !builds[host])
-  throw new Error('Unsupported platform. Supply a native Stockfish 19 binary for this target.')
+if (!host || !builds[host]) throw new Error('ReChess supports Linux and macOS on x86_64 and ARM64.')
 const [platform, hash] = builds[host]
-const win = platform.startsWith('windows')
-const dest = 'src-tauri/binaries/rechess-stockfish-' + host + (win ? '.exe' : '')
+const dest = 'src-tauri/binaries/rechess-stockfish-' + host
 if (!existsSync(dest)) {
   const temp = mkdtempSync(join(tmpdir(), 'rechess-stockfish-'))
   try {
     const name = 'stockfish-' + platform + '-universal'
-    const archive = name + (win ? '.zip' : '.tar.gz')
+    const archive = name + '.tar.gz'
     const download = await fetch(
       'https://github.com/official-stockfish/Stockfish/releases/download/sf_19/' + archive,
     )
@@ -66,10 +53,10 @@ if (!existsSync(dest)) {
     writeFileSync(join(temp, archive), data)
     execFileSync('tar', ['-xf', archive], { cwd: temp })
     const folder = join(temp, 'stockfish')
-    const file = readdirSync(folder).find((f) => f === name + (win ? '.exe' : ''))
-    if (!file) throw new Error('Unexpected Stockfish archive structure')
+    const file = join(folder, name)
+    if (!existsSync(file)) throw new Error('Unexpected Stockfish archive structure')
     mkdirSync('src-tauri/binaries', { recursive: true })
-    copyFileSync(join(folder, file), dest)
+    copyFileSync(file, dest)
     chmodSync(dest, 0o755)
   } finally {
     rmSync(temp, { recursive: true, force: true })

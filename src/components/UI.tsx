@@ -1,4 +1,4 @@
-import { type ButtonHTMLAttributes, type ReactNode, type CSSProperties, useId, useState } from 'react'
+import { type ButtonHTMLAttributes, type ReactNode, useId, useState } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
 import * as Tooltip from '@radix-ui/react-tooltip'
 import * as Menu from '@radix-ui/react-dropdown-menu'
@@ -440,12 +440,5 @@ export function EvalBar({ ev, flip }: { ev?: Evaluation; flip: boolean }) {
         </span>
       )}
     </div>
-  )
-}
-export function Accent({ n }: { n: number }) {
-  return (
-    <span className="accuracy" style={{ '--score': Math.min(100, n) + '%' } as CSSProperties}>
-      {n.toFixed(1)}
-    </span>
   )
 }

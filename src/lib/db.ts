@@ -18,7 +18,7 @@ import {
 import { summarize } from './scoring'
 import { makePuzzles } from './training'
 
-const db = Database.get('sqlite:rechess.db')
+const db = Database.get('sqlite:library.db')
 let writes = Promise.resolve()
 export const flushWrites = () => writes
 function exec(query: string, params: unknown[] = []) {
@@ -179,8 +179,7 @@ export async function diskInfo() {
 }
 export type Job = { id: string; mode: Mode }
 export async function openLibrary() {
-  await invoke('safety_snapshot')
-  await Database.load('sqlite:rechess.db')
+  await Database.load('sqlite:library.db')
   const settings = settingsSchema.parse((await keyValue('settings')) ?? {})
   const queue = z
     .array(z.object({ id: z.string(), mode: z.enum(modes) }))
@@ -194,7 +193,6 @@ const backupSchema = z.object({
   games: z.array(
     z.object({
       pgn: z.string(),
-      archiveUrl: z.string().optional(),
       source: z.enum(['Chess.com', 'Lichess', 'PGN', 'Position']),
       added: z.number(),
       study: studySchema,
@@ -212,7 +210,6 @@ export async function backup(settings: Settings) {
       const { game, study, review } = fromRow(r)
       return {
         pgn: game.pgn,
-        archiveUrl: game.archiveUrl,
         source: game.source,
         added: r.added,
         study,
@@ -231,8 +228,8 @@ export async function restore(text: string) {
   if (!result.success) throw new Error('This is not a compatible ReChess backup.')
   const { settings, games, puzzles } = result.data
   const trusted = new Map<string, number>()
-  const rows = games.map(({ pgn, archiveUrl, source, added, study, review }) => {
-    const parsed = readGames(pgn, source, archiveUrl)
+  const rows = games.map(({ pgn, source, added, study, review }) => {
+    const parsed = readGames(pgn, source)
     if (parsed.games.length !== 1 || parsed.errors.length)
       throw new Error('Invalid game in backup. Original library unchanged.')
     const game = parsed.games[0].game

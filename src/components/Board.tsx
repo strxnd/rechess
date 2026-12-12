@@ -3,7 +3,7 @@ import { Chessground } from '@lichess-org/chessground'
 import type { Api } from '@lichess-org/chessground/api'
 import type { Key } from '@lichess-org/chessground/types'
 import { chessgroundDests } from 'chessops/compat'
-import type { Color, SquareName } from 'chessops/types'
+import type { Color } from 'chessops/types'
 import { makeSquare, parseSquare, opposite } from 'chessops/util'
 import { position, normalize, material, clockText } from '../lib/chess'
 import {
@@ -317,7 +317,4 @@ export function BoardStage({
       </div>
     </section>
   )
-}
-export function squareName(key: Key): SquareName | undefined {
-  return key === 'a0' ? undefined : key
 }

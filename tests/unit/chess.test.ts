@@ -107,15 +107,18 @@ describe('PGN and positions', () => {
 })
 describe('identity', () => {
   it('normalizes public links and strips optional player secrets and fragments', () => {
-    expect(gameLink('https://www.chess.com/analysis/game/live/1234567?tab=review')?.link).toBe(
-      'https://www.chess.com/game/live/1234567',
-    )
-    expect(gameLink('chess.com/game/daily/1234567')?.link).toBe(
-      'https://www.chess.com/game/daily/1234567',
+    expect(
+      gameLink(
+        'https://www.chess.com/analysis/game/live/ae441c1e-8b7f-11ed-b5e4-78ac4409ff3c?tab=review',
+      )?.link,
+    ).toBe('https://www.chess.com/game/live/ae441c1e-8b7f-11ed-b5e4-78ac4409ff3c')
+    expect(gameLink('chess.com/game/daily/ae441c1e-8b7f-11ed-b5e4-78ac4409ff3c')?.link).toBe(
+      'https://www.chess.com/game/daily/ae441c1e-8b7f-11ed-b5e4-78ac4409ff3c',
     )
     expect(gameLink('https://lichess.org/a1B2C3D4wxyz/black#45')?.link).toBe(
       'https://lichess.org/a1B2C3D4',
     )
+    expect(gameLink('https://www.chess.com/game/live/1234567')).toBeUndefined()
     expect(gameLink('https://lichess.org.example.com/a1B2C3D4')).toBeUndefined()
   })
   it('matches usernames case-insensitively within the correct provider', () => {

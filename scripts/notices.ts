@@ -70,7 +70,12 @@ const params = [
   '--manifest-path',
   'src-tauri/Cargo.toml',
 ]
-for (const target of ['x86_64-unknown-linux-gnu', 'x86_64-pc-windows-msvc', 'aarch64-apple-darwin'])
+for (const target of [
+  'x86_64-unknown-linux-gnu',
+  'aarch64-unknown-linux-gnu',
+  'x86_64-apple-darwin',
+  'aarch64-apple-darwin',
+])
   params.push('--filter-platform', target)
 const metadata = metaSchema.parse(
   JSON.parse(execFileSync('cargo', params, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })),

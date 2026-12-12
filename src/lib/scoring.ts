@@ -201,26 +201,11 @@ export function reviewStats(game: Game, review: Review, study: Study) {
   }
 }
 export function summarize({ game, study, review }: RecordGame, added: number): Summary {
-  const {
-    id,
-    source,
-    link,
-    archiveUrl,
-    white,
-    black,
-    date,
-    event,
-    result,
-    control,
-    opening,
-    eco,
-    time,
-  } = game
+  const { id, source, link, white, black, date, event, result, control, opening, eco, time } = game
   return {
     id,
     source,
     link,
-    archiveUrl,
     white,
     black,
     date,

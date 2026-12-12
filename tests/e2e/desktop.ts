@@ -8,11 +8,7 @@ import type { Search } from '../../src/lib/engine'
 
 function localEngine() {
   const binary = readdirSync('src-tauri/binaries').find(
-    (f) =>
-      f.includes('stockfish-') &&
-      f.endsWith(
-        process.platform === 'win32' ? '.exe' : process.platform === 'darwin' ? 'darwin' : 'gnu',
-      ),
+    (f) => f.includes('stockfish-') && f.endsWith(process.platform === 'darwin' ? 'darwin' : 'gnu'),
   )
   if (!binary) throw new Error('Run bun run engine first.')
   const proc = spawn(resolve('src-tauri/binaries', binary), [], { stdio: ['pipe', 'pipe', 'inherit'] })
@@ -66,10 +62,7 @@ type Desktop = {
 export const test = base.extend<{ desktop: Desktop }>({
   desktop: async ({ page }, provide) => {
     const db = new DatabaseSync(':memory:')
-    for (const sql of readdirSync('src-tauri/migrations')
-      .filter((f) => f.endsWith('.sql'))
-      .sort())
-      db.exec(readFileSync(resolve('src-tauri/migrations', sql), 'utf8'))
+    db.exec(readFileSync('src-tauri/schema.sql', 'utf8'))
     const engine = localEngine()
     const desktop: Desktop = {
       db,
@@ -96,7 +89,7 @@ export const test = base.extend<{ desktop: Desktop }>({
     await page.exposeFunction('desktopInvoke', (cmd: string, args: Record<string, unknown>) => {
       switch (cmd) {
         case 'plugin:sql|load':
-          return 'sqlite:rechess.db'
+          return 'sqlite:library.db'
         case 'plugin:sql|select':
           return db.prepare(String(args.query)).all(...(args.values as SQLInputValue[]))
         case 'plugin:sql|execute': {
@@ -125,7 +118,6 @@ export const test = base.extend<{ desktop: Desktop }>({
         case 'choose_resource':
           return { engine: null, tablebases: null }
         case 'incoming':
-        case 'safety_snapshot':
           return []
         case 'search':
           return new Promise((resolve) => setTimeout(resolve, desktop.searchDelay ?? 0)).then(() =>

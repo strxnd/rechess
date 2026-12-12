@@ -4,13 +4,10 @@ const gameA =
   '[Event "Practice"]\n[White "Ada"]\n[Black "Turing"]\n[Result "0-1"]\n\n1. f3 e5 2. g4 Qh4# 0-1'
 const gameB = gameA.replace('Ada', 'Byron')
 
-test('provider imports use public game IDs, archive aliases and local usernames', async ({
-  page,
-  desktop,
-}) => {
+test('provider imports use public game IDs and local usernames', async ({ page, desktop }) => {
   const uuid = 'ae441c1e-8b7f-11ed-b5e4-78ac4409ff3c'
-  const url = 'https://www.chess.com/game/live/123456'
-  const chess = gameA.replace('[Event', '[Link "https://www.chess.com/game/live/' + uuid + '"]\n[Event')
+  const url = 'https://www.chess.com/game/live/' + uuid
+  const chess = gameA.replace('[Event', '[Link "' + url + '"]\n[Event')
   desktop.reply = (req) => {
     switch (req.kind) {
       case 'archives':

@@ -1,0 +1,5 @@
+src/data
+src-tauri/gen
+src-tauri/target
+.local-dev
+ReChess.html

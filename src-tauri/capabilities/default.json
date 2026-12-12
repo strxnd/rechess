@@ -1,0 +1,7 @@
+{
+  "$schema":"../gen/schemas/desktop-schema.json",
+  "identifier":"default",
+  "description":"Local ReChess window with access to its app data and user-selected files.",
+  "windows":["main"],
+  "permissions":["core:default","core:window:allow-close","core:window:allow-set-fullscreen","core:window:allow-is-fullscreen","dialog:default","clipboard-manager:allow-write-text","sql:default","sql:allow-execute","fs:default","fs:allow-read-text-file","fs:allow-write-text-file","fs:allow-write-file","fs:allow-stat","opener:allow-reveal-item-in-dir"]
+}

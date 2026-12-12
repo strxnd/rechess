@@ -1,0 +1,51 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "ReChess",
+  "version": "0.1.0",
+  "identifier": "app.rechess.desktop",
+  "build": {
+    "beforeDevCommand": "bun run dev:ui",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "bun run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "ReChess",
+        "width": 1360,
+        "height": 880,
+        "minWidth": 800,
+        "minHeight": 600,
+        "center": true,
+        "resizable": true,
+        "backgroundColor": "#151413"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src ipc: http://ipc.localhost; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "externalBin": ["binaries/rechess-stockfish"],
+    "resources": ["resources/*"],
+    "fileAssociations": [
+      { "ext": ["pgn"], "name": "Chess game", "mimeType": "application/x-chess-pgn", "role": "Viewer" }
+    ],
+    "category": "Education",
+    "linux": { "appimage": { "bundleMediaFramework": true } },
+    "shortDescription": "Private chess study and game review with Stockfish",
+    "longDescription": "Analyze chess games, explore variations, and practice mistakes on your own computer.",
+    "license": "GPL-3.0-or-later",
+    "windows": { "webviewInstallMode": { "type": "offlineInstaller" } },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  }
+}

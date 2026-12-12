@@ -1,0 +1,774 @@
+.page {
+  height: 100%;
+  scrollbar-gutter: stable;
+}
+.page-content {
+  width: min(100%, 1260px);
+  margin: auto;
+  padding: clamp(25px, 3.5vw, 55px) clamp(25px, 3.4vw, 56px) 70px;
+}
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  margin-bottom: 27px;
+}
+.page-header h1 {
+  font-size: 1.85rem;
+}
+.page-header p {
+  margin-top: 6px;
+  color: var(--muted);
+}
+.card,
+.game-grid .game-row,
+.metrics {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--curve);
+}
+.card {
+  padding: 21px;
+}
+.empty {
+  flex: 1;
+  text-align: center;
+  padding: 50px 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  border-radius: var(--curve);
+  border: 1px dashed var(--border);
+  margin-top: 18px;
+}
+.empty > svg {
+  color: var(--accent);
+  width: 35px;
+  height: 35px;
+}
+.empty h3 {
+  font-size: 1.13rem;
+}
+.empty p {
+  color: var(--muted);
+  max-width: 43ch;
+}
+.home-grid,
+.insights-grid,
+.skill-grid,
+.settings-grid {
+  display: grid;
+  gap: 18px;
+}
+.home-grid {
+  grid-template-columns: 1.5fr 1fr;
+}
+.continue {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 24px;
+  background: linear-gradient(114deg, var(--panel), color-mix(in srgb, var(--soft) 53%, var(--panel)));
+}
+.continue h2 {
+  margin: 12px 0 5px;
+  font-size: clamp(1.25rem, 1.8vw, 1.7rem);
+  overflow-wrap: anywhere;
+}
+.continue .btn {
+  margin-top: 22px;
+}
+.continue p {
+  font-size: 0.88rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.continue .mini-board {
+  width: min(40%, 200px);
+  box-shadow: 0 8px 23px #0003;
+  border-radius: 8px;
+}
+.quick-links {
+  padding: 8px 19px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.quick-links button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  padding: 14px 0;
+  flex: 1;
+}
+.quick-links button + button {
+  border-top: 1px solid var(--line);
+}
+.quick-links button svg:first-child {
+  color: var(--accent);
+  background: var(--soft);
+  border-radius: 11px;
+  padding: 9px;
+  width: 38px;
+  height: 38px;
+}
+.quick-links button svg:last-child {
+  margin-left: auto;
+  color: var(--muted);
+  width: 17px;
+}
+.quick-links button:hover b {
+  color: var(--accent);
+}
+.quick-links small {
+  margin-top: 3px;
+}
+.home-queue {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-top: 18px;
+}
+.section-head {
+  margin: 32px 0 17px;
+}
+.game-list {
+  padding: 0 18px;
+}
+.game-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.game-row input {
+  margin-right: 6px;
+}
+.game-row.picked,
+.game-grid .game-row.picked {
+  background: color-mix(in srgb, var(--soft) 52%, var(--panel));
+}
+.game-list .game-row + .game-row {
+  border-top: 1px solid var(--line);
+}
+.game-summary {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) minmax(92px, 14%) minmax(66px, 11%) 60px 72px;
+  gap: 15px;
+  align-items: center;
+  text-align: left;
+  padding: 15px 0;
+  font-size: 0.865rem;
+}
+.game-summary .mini-board,
+.game-summary .mini-surface {
+  border-radius: 4px;
+}
+.game-row-title,
+.match-name {
+  min-width: 0;
+  overflow: hidden;
+}
+.game-row-title > span {
+  display: block;
+}
+.game-summary:hover .match-name {
+  color: var(--accent);
+}
+.game-row-title .sub {
+  margin-top: 4px;
+}
+.match-name {
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+  font-weight: 660;
+  font-size: 0.925rem;
+}
+.match-name span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.match-name em {
+  font-weight: 450;
+  flex: none;
+  font-size: 0.78rem;
+  color: var(--faint);
+  font-style: normal;
+}
+.row-source small,
+.row-time small {
+  font-size: 0.74rem;
+  margin-top: 4px;
+}
+.source {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+}
+.source i {
+  width: 6px;
+  height: 6px;
+  background: var(--faint);
+}
+.source .Chesscom {
+  background: var(--success);
+}
+.source .Lichess {
+  background: var(--accent);
+}
+.row-score {
+  font-weight: 650;
+  color: var(--accent);
+  text-align: center;
+}
+.result {
+  font-size: 0.77rem;
+  font-weight: 700;
+  justify-self: center;
+  white-space: nowrap;
+  background: var(--raised);
+  border-radius: 7px;
+  padding: 4px 8px;
+}
+.result.Win {
+  color: var(--success);
+  background: color-mix(in srgb, var(--success) 12%, transparent);
+}
+.result.Loss {
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+}
+.library-tools,
+.practice-tools,
+.player-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.library-tools {
+  margin-bottom: 11px;
+}
+.library-tools .search {
+  flex: 1;
+  position: relative;
+}
+.library-tools .search input {
+  padding-left: 39px;
+  background: var(--panel);
+  height: 40px;
+}
+.search svg {
+  position: absolute;
+  left: 12px;
+  top: 11px;
+  color: var(--faint);
+  width: 17px;
+  height: 17px;
+}
+.library-sort {
+  min-height: 60px;
+  font-size: 0.855rem;
+  color: var(--muted);
+  gap: 10px;
+  padding-left: 18px;
+}
+.library-sort select {
+  border: none;
+  background: var(--bg);
+  font-size: 0.84rem;
+}
+.card.filter-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  padding: 15px;
+}
+.filter-grid label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.filter-grid select,
+.practice-tools select {
+  min-width: 0;
+  font-size: 0.845rem;
+}
+.game-grid,
+.puzzles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(221px, 1fr));
+  gap: 15px;
+}
+.game-grid .game-row {
+  position: relative;
+  align-items: flex-start;
+  gap: 4px;
+  flex-wrap: wrap;
+  padding: 12px;
+}
+.grid-item .game-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  order: 4;
+  flex-basis: 100%;
+  padding: 5px 0;
+}
+.grid-item input {
+  align-self: center;
+  margin-right: auto;
+}
+.grid-item .mini-board,
+.grid-item .game-row-title {
+  grid-column: 1/-1;
+}
+.grid-item .row-time {
+  text-align: right;
+}
+.grid-item .result {
+  justify-self: start;
+}
+.grid-item .row-score {
+  text-align: right;
+}
+.practice-tools {
+  margin: 18px 0 23px;
+}
+.practice-tools select {
+  background: var(--panel);
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 20px 0;
+  margin-bottom: 20px;
+}
+.metrics > div {
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.metrics > div + div {
+  border-left: 1px solid var(--border);
+}
+.metrics strong {
+  font: 750 1.55rem var(--heading);
+}
+.metrics .sub {
+  font-size: 0.835rem;
+  color: var(--muted);
+}
+.card.puzzle {
+  padding: 13px 13px 16px;
+  text-align: left;
+}
+.card.puzzle:hover,
+.game-grid .game-row:hover {
+  border-color: var(--accent);
+}
+.puzzle > div:last-child {
+  margin-top: 14px;
+}
+.puzzle .truncate {
+  margin-top: 6px;
+}
+.insights-grid {
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  margin-bottom: 18px;
+}
+.trend-chart {
+  position: relative;
+  height: 145px;
+  margin: 28px 8px 28px 36px;
+}
+.trend-grid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  border-top: 1px dashed var(--border);
+}
+.trend-grid span {
+  position: absolute;
+  left: -34px;
+  top: -10px;
+  color: var(--faint);
+  font-size: 0.75rem;
+}
+.trend-chart svg {
+  position: relative;
+  overflow: visible;
+}
+.trend-chart button {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--panel);
+  transform: translate(-50%, -50%);
+  background: var(--accent);
+}
+.trend-chart .current {
+  width: 14px;
+  height: 14px;
+  box-shadow: 0 0 0 4px var(--soft);
+}
+.trend > p {
+  margin-top: 5px;
+}
+.focus-game {
+  width: 100%;
+  text-align: left;
+  gap: 12px;
+  background: var(--panel-hi);
+  border-radius: 9px;
+  padding: 11px 14px;
+}
+.focus-game b {
+  color: var(--accent);
+  font-size: 1.03rem;
+  margin-left: auto;
+}
+.results-bar {
+  display: flex;
+  border-radius: 7px;
+  overflow: hidden;
+  margin: 23px 0 17px;
+  background: var(--raised);
+}
+.results-bar span {
+  height: 14px;
+  background: var(--success);
+}
+.results-bar span:nth-child(2) {
+  background: var(--faint);
+}
+.results-bar span:last-child {
+  background: var(--danger);
+}
+.insights-grid .facts > div {
+  padding: 12px 0;
+}
+.grade-counts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 19px 25px;
+  margin-top: 22px;
+}
+.grade-counts > button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.grade-counts b {
+  color: var(--text);
+  margin-left: auto;
+}
+.rating-table .between {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.rating-table .between span {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+.opening-table > div,
+.opening-row {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) 65px 105px 80px 18px;
+  gap: 15px;
+  text-align: left;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+}
+.opening-table > div {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.opening-row:hover,
+.open-match:hover {
+  color: var(--accent);
+}
+.opening-row[aria-expanded='true'] svg {
+  transform: rotate(90deg);
+}
+.open-match {
+  width: 100%;
+  padding: 11px 15px;
+  background: var(--panel-hi);
+}
+.skill-top {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.skill-top > svg {
+  width: 33px;
+  height: 33px;
+  color: var(--accent);
+}
+.skill-top p {
+  margin-top: 6px;
+  font-size: 0.86rem;
+}
+.skill-grid {
+  margin-top: 17px;
+  grid-template-columns: 1fr 1fr;
+}
+.skill-grid progress {
+  margin: 16px 0;
+  height: 7px;
+}
+.skill-grid p {
+  font-size: 0.85rem;
+  margin-top: 8px;
+}
+.weak {
+  margin-top: 17px;
+}
+.tag {
+  padding: 7px 11px;
+  font-size: 0.84rem;
+  border-radius: 7px;
+  color: var(--accent);
+  background: var(--soft);
+}
+.settings-grid {
+  grid-template-columns: 198px minmax(0, 1fr);
+  gap: 30px;
+  align-items: start;
+}
+.settings-grid nav {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  position: sticky;
+  top: 20px;
+}
+.settings-grid nav button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  min-height: 42px;
+  line-height: 1;
+  font-weight: 570;
+  color: var(--muted);
+  border-radius: 9px;
+  padding: 9px 13px;
+}
+.settings-grid nav button:hover {
+  background: var(--panel);
+}
+.settings-grid nav button[aria-current='page'] {
+  background: var(--soft);
+  color: var(--accent);
+}
+.settings-grid nav svg {
+  width: 18px;
+  height: 18px;
+}
+.settings-grid nav svg:nth-child(2) {
+  margin-left: auto;
+  width: 14px;
+}
+.settings-card {
+  padding: 23px 27px;
+}
+.settings-card > h2,
+.settings-card > h3 {
+  margin-bottom: 13px;
+}
+.settings-card > h3 {
+  margin-top: 22px;
+}
+.settings-card select,
+.settings-card input:not([type='range']) {
+  width: auto;
+  max-width: 190px;
+}
+.settings-card select {
+  min-width: 140px;
+}
+.range {
+  display: flex;
+  gap: 12px;
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+}
+.range input {
+  max-width: 130px;
+}
+.range span {
+  font-weight: 620;
+  min-width: 55px;
+  text-align: right;
+}
+.theme-choices {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin: 20px 0 13px;
+}
+.theme-choices button {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.theme-choices .mini-board {
+  margin-bottom: 9px;
+  border-radius: 8px;
+}
+.theme-choices [aria-pressed='true'] {
+  color: var(--accent);
+}
+.theme-choices [aria-pressed='true'] .mini-board {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.player-form {
+  margin: 23px 0;
+}
+.player-form input {
+  flex: 1;
+}
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  align-items: flex-start;
+}
+.about p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+.about svg {
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+  vertical-align: middle;
+  color: var(--accent);
+}
+@media (max-width: 1100px) {
+  .page-content {
+    padding-block: 26px;
+    padding-inline: 24px;
+  }
+  .game-summary {
+    grid-template-columns: 46px minmax(0, 1fr) 102px 53px 65px;
+    gap: 10px;
+  }
+  .game-list .row-time {
+    display: none;
+  }
+  .card:not(.game-list, .puzzle) {
+    padding: 17px;
+  }
+  .settings-grid {
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 16px;
+  }
+  .insights-grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+  .metrics > div {
+    padding: 0 16px;
+  }
+  .home-grid {
+    grid-template-columns: 1.25fr 1fr;
+  }
+  .grade-counts {
+    gap: 17px 12px;
+  }
+}
+@media (max-width: 935px) {
+  .page-content {
+    padding-inline: 17px;
+  }
+  .game-summary {
+    grid-template-columns: 40px minmax(0, 1fr) 86px 48px 64px;
+    gap: 8px;
+  }
+  .game-list {
+    padding-inline: 10px;
+  }
+  .game-list .game-row {
+    gap: 2px;
+  }
+  .metrics .sub {
+    font-size: 0.77rem;
+  }
+  .settings-grid {
+    grid-template-columns: 145px minmax(0, 1fr);
+  }
+  .settings-grid nav button {
+    padding: 8px 9px;
+    font-size: 0.84rem;
+    gap: 7px;
+  }
+  .range input {
+    max-width: 92px;
+  }
+  .theme-choices {
+    gap: 9px;
+  }
+  .continue .mini-board {
+    width: 35%;
+  }
+  .quick-links small {
+    font-size: 0.73rem;
+  }
+  .player-form {
+    gap: 7px;
+  }
+  .player-form input {
+    max-width: 130px !important;
+  }
+}
+
+.grade-counts button:hover:not(:disabled),
+.rating-table button:hover,
+.weak button:hover {
+  color: var(--accent);
+}
+.lesson {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+.lesson-board {
+  min-width: 0;
+  display: flex;
+}
+.lesson-content {
+  min-width: 0;
+}
+.lesson-content p {
+  line-height: 1.62;
+}
+.lesson-board {
+  display: block;
+}
+.lesson-board .board-frame {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}

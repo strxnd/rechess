@@ -1,0 +1,78 @@
+ReChess, version 0.1.0
+Copyright 2026 ReChess contributors
+ReChess code, Studio chess pieces, owl drawings and application icon are
+available under the GNU General Public License, version 3 or any later version.
+The program comes without a warranty. The full terms are in GPL-3.0.txt.
+A reproducible list of application packages and their notices is included in
+dependency-notices.txt. Upstream components retain their own licenses.
+
+Chess analysis
+
+Stockfish 19 is bundled unchanged as rechess-stockfish. The upstream release
+contains its matching source, build scripts and the executable with embedded
+NNUE network nn-1a298aa575a0.nnue. Stockfish is licensed under GPL version 3.
+The copyright holders are listed in Stockfish-authors.txt. ReChess uses UCI
+to communicate with the engine in a separate process.
+
+Release and source
+https://github.com/official-stockfish/Stockfish/releases/tag/sf_19
+https://github.com/official-stockfish/Stockfish/tree/sf_19
+https://github.com/official-stockfish/Stockfish/blob/sf_19/src/Makefile
+https://github.com/official-stockfish/networks
+
+Exact release archives with source for the supported platforms
+https://github.com/official-stockfish/Stockfish/releases/download/sf_19/stockfish-linux-x86-64-universal.tar.gz
+https://github.com/official-stockfish/Stockfish/releases/download/sf_19/stockfish-linux-arm64-universal.tar.gz
+https://github.com/official-stockfish/Stockfish/releases/download/sf_19/stockfish-windows-x86-64-universal.zip
+https://github.com/official-stockfish/Stockfish/releases/download/sf_19/stockfish-windows-arm64-universal.zip
+https://github.com/official-stockfish/Stockfish/releases/download/sf_19/stockfish-macos-universal.tar.gz
+
+Board, chess rules and opening data
+
+Chessground and chessops are GPL-3.0-or-later projects. Thanks to their
+authors and maintainers.
+https://github.com/lichess-org/chessground
+https://github.com/niklasf/chessops
+
+The Classic chess pieces are by Colin M.L. Burnett (Cburnett), as packaged
+with Chessground. SVG artwork used under CC BY-SA 3.0, with the images
+embedded unchanged in the app's board and miniature stylesheets.
+https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces/Standard
+https://creativecommons.org/licenses/by-sa/3.0/
+
+Opening data comes from lichess-org/chess-openings under CC0 1.0.
+ReChess converts the TSV rows to a position and move index.
+https://github.com/lichess-org/chess-openings/tree/48a8c0e733facfdc9a3723fe882e51ec28014074
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The Opera Game, Paris 1858, is a historical move score. Its evaluations
+and explanations were generated locally by Stockfish and ReChess.
+Our accuracy curve adapts ideas from the public Lichess accuracy article.
+https://lichess.org/page/accuracy
+
+Voices, typography and icons
+
+The fallback English narrator uses meSpeak.js by Norbert Landsteiner,
+based on speak.js by Alon Zakai and eSpeak by Jonathan Duddington.
+Distributed under the GNU GPL. JS and voice data come from mespeak 2.0.2.
+https://github.com/mikolalysenko/mespeak
+https://www.masswerk.at/mespeak/
+https://github.com/kripken/speak.js
+https://espeak.sourceforge.net/
+
+DM Sans and Manrope are distributed through Fontsource under the SIL
+Open Font License. See DM-Sans-OFL.txt and Manrope-OFL.txt.
+Icons provided by Lucide under the ISC license, including Feather-derived
+icons under MIT. See dependency-notices.txt.
+https://lucide.dev/license
+
+Runtime
+
+The WebView and desktop libraries retain their respective licenses.
+Linux builds use GTK and WebKitGTK. AppImages contain redistributable
+runtime libraries loaded dynamically. The original project sources are
+available at https://gitlab.gnome.org/GNOME/gtk and https://webkitgtk.org/.
+Platform WebView runtimes are separate from the ReChess source license.
+
+ReChess is independent of Chess.com and Lichess. These names identify
+the public game services that ReChess can read on request.

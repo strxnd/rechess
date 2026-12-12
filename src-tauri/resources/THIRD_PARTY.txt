@@ -45,8 +45,6 @@ ReChess converts the TSV rows to a position and move index.
 https://github.com/lichess-org/chess-openings/tree/48a8c0e733facfdc9a3723fe882e51ec28014074
 https://creativecommons.org/publicdomain/zero/1.0/
 
-The Opera Game, Paris 1858, is a historical move score. Its evaluations
-and explanations were generated locally by Stockfish and ReChess.
 Our accuracy curve adapts ideas from the public Lichess accuracy article.
 https://lichess.org/page/accuracy
 

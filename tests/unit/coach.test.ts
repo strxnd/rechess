@@ -14,7 +14,6 @@ import { explain, isOffer } from '../../src/lib/coach'
 import { lessonPosition } from '../../src/lib/lessons'
 import { skills } from '../../src/lib/model'
 import { forSpeech } from '../../src/lib/notation'
-import { opera } from '../../src/lib/example'
 
 describe('coach', () => {
   it('every lesson has a legal answer and a playable starting position', () => {
@@ -64,11 +63,11 @@ describe('coach', () => {
 
 describe('reviewing a variation', () => {
   it('keeps the source separate and records mate or a claimable draw', () => {
-    const source = readGames(opera).games[0]
+    const source = readGames('1. e4 e5 2. Qh5 Nc6 3. Bc4 Nf6 4. Qxf7# 1-0').games[0]
     const branch = variationGame(source, ['f2f3', 'e7e5', 'g2g4', 'd8h4'])
     expect(branch.game.result).toBe('0-1')
     expect(branch.game.id).not.toBe(source.game.id)
-    expect(source.game.moves).toHaveLength(33)
+    expect(source.game.moves).toHaveLength(7)
     const path = ['g1f3', 'g8f6', 'f3g1', 'f6g8']
     const repeat = variationGame(source, [...path, ...path])
     expect(repeat.game.result).toBe('1/2-1/2')

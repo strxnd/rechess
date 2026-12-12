@@ -1,12 +1,18 @@
-import { test, expect, button } from './desktop'
+import { test, expect, button, paste } from './desktop'
 import { resolve } from 'node:path'
 import type { Page } from '@playwright/test'
+
+const sample =
+  '[Event "Layout test"]\n[White "Ada"]\n[Black "Turing"]\n[Result "0-1"]\n\n1. f3 e5 2. g4 Qh4# 0-1'
 
 async function capture(page: Page, name: string) {
   const dir = process.env.RECHESS_SCREENSHOTS
   if (dir) await page.screenshot({ path: resolve(dir, name + '.png'), animations: 'disabled' })
 }
 test('navigation and review controls work on small and large screens', async ({ page, desktop }) => {
+  await paste(page, sample)
+  await expect(button(page, 'Start review')).toBeVisible({ timeout: 15000 })
+  await button(page, 'Start review').click()
   for (const [width, height] of [
     [1360, 880],
     [1024, 720],
@@ -26,12 +32,13 @@ test('navigation and review controls work on small and large screens', async ({ 
     await page.locator('.sidebar').getByRole('button', { name: label, exact: true }).click()
     await expect(page.getByRole('heading', { name: label, exact: true }).first()).toBeVisible()
     if (label === 'Analysis') await expect(page.locator('.pv').first()).toBeVisible()
-    if (label === 'Insights') await page.getByLabel('Source').selectOption('Example')
     await capture(page, label.toLowerCase())
   }
   expect(desktop.requests.length).toBe(0)
 })
 test('alternate pieces, light theme and accessible settings persist', async ({ page, desktop }) => {
+  await paste(page, sample)
+  await expect(button(page, 'Start review')).toBeVisible({ timeout: 15000 })
   const piece = page.locator('cg-board piece.white.knight').first()
   const original = await piece.evaluate((el) => getComputedStyle(el).backgroundImage)
   await button(page, 'Settings').click()

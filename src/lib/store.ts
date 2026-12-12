@@ -147,7 +147,7 @@ export async function boot() {
     if (
       settings.autoBackup &&
       settings.backupDay < Math.floor(Date.now() / 86400000) &&
-      library.some((g) => g.source !== 'Example')
+      library.length > 0
     ) {
       void db
         .autoBackup(settings)

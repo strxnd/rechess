@@ -19,8 +19,9 @@ import {
   terminal,
   timeClass,
 } from '../../src/lib/chess'
-import { opera } from '../../src/lib/example'
 const game = (text: string) => readGames(text).games[0].game
+const miniature =
+  '[Event "Test game"]\n[White "Alice"]\n[Black "Bob"]\n[Result "1-0"]\n\n1. e4 e5 2. Qh5 Nc6 3. Bc4 Nf6 4. Qxf7# 1-0'
 
 describe('PGN and positions', () => {
   it('normalizes castling and assigns the right ply from a black-to-move FEN', () => {
@@ -65,10 +66,10 @@ describe('PGN and positions', () => {
     expect(clockText()).toBe('')
   })
   it('survives multiple games, with one illegal move reported separately', () => {
-    const parsed = readGames(opera + '\n\n[Event "Bad"]\n\n1. e5 *\n\n[Event "Short"]\n\n1. e4 e5 *')
+    const parsed = readGames(miniature + '\n\n[Event "Bad"]\n\n1. e5 *\n\n[Event "Short"]\n\n1. e4 e5 *')
     expect(parsed.errors).toHaveLength(1)
-    expect(parsed.games.map((g) => g.game.moves.length)).toEqual([33, 2])
-    expect(parsed.games[0].game.id).toBe(game(opera).id)
+    expect(parsed.games.map((g) => g.game.moves.length)).toEqual([7, 2])
+    expect(parsed.games[0].game.id).toBe(game(miniature).id)
   })
   it('round-trips notes, board drawings, FEN and nested variations', () => {
     const record = readGames(
@@ -89,7 +90,7 @@ describe('PGN and positions', () => {
     expect(extendLines([['e2e4']], ['e2e4', 'e7e5'])).toEqual([['e2e4', 'e7e5']])
   })
   it('distinguishes checkmate, stalemate, insufficient material, and repetition', () => {
-    expect(terminal(game(opera), 33)).toBe('white')
+    expect(terminal(game(miniature), 7)).toBe('white')
     expect(terminal(game('1.f3 e5 2.g4 Qh4# 0-1'), 4)).toBe('black')
     expect(terminal(newPosition('7k/5Q2/6K1/8/8/8/8/8 b - - 0 1').game, 0)).toBe('draw')
     expect(terminal(newPosition('7k/8/8/8/8/8/8/K7 w - - 0 1').game, 0)).toBe('draw')

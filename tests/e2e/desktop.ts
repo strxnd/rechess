@@ -161,7 +161,7 @@ export const test = base.extend<{ desktop: Desktop }>({
     })
     try {
       await page.goto('http://rechess.local/')
-      await expect(page.getByTestId('board')).toBeVisible()
+      await expect(page.getByRole('heading', { name: 'Home' })).toBeVisible()
       await provide(desktop)
       expect(failures).toEqual([])
     } finally {

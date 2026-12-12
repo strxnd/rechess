@@ -28,7 +28,7 @@ test('provider imports use public game IDs, archive aliases and local usernames'
         throw new Error('Unexpected provider request')
     }
   }
-  await button(page, 'Import game').click()
+  await button(page, 'Import game').first().click()
   await page.getByPlaceholder('https://www.chess.com/game/live/…').fill(url)
   await page.getByPlaceholder('Your Chess.com username').fill('Turing')
   await button(page, 'Import games').click()
@@ -38,12 +38,12 @@ test('provider imports use public game IDs, archive aliases and local usernames'
     desktop.db.prepare("SELECT summary->>'color' AS side FROM library WHERE id LIKE '%live/%'").get()
       ?.side,
   ).toBe('black')
-  await button(page, 'Import game').click()
+  await button(page, 'Import game').first().click()
   await page.getByPlaceholder('https://www.chess.com/game/live/…').fill(url)
   await button(page, 'Import games').click()
   await expect(page.getByRole('dialog')).toHaveCount(0)
   expect(desktop.requests).toHaveLength(2)
-  await button(page, 'Import game').click()
+  await button(page, 'Import game').first().click()
   await button(page, 'Lichess').click()
   await page.getByPlaceholder('https://lichess.org/…').fill('https://lichess.org/game/1234ABcd#8')
   await button(page, 'Import games').click()
@@ -58,6 +58,10 @@ test('backup restores notes, progress, puzzles and engine output into an empty l
   page,
   desktop,
 }) => {
+  await paste(page, gameA)
+  await expect(button(page, 'Start review')).toBeVisible({ timeout: 15000 })
+  await button(page, 'Moves').click()
+  await page.getByRole('button', { name: /2\. g4/ }).click()
   await button(page, 'Analyze').click()
   await button(page, 'Add a comment').click()
   await page.getByPlaceholder('What did you notice?').fill('Saved, even offline.')
@@ -68,7 +72,7 @@ test('backup restores notes, progress, puzzles and engine output into an empty l
   await expect(page.getByText('Backup saved')).toBeVisible()
   const data = JSON.parse(new TextDecoder().decode(desktop.file))
   expect(data.games).toHaveLength(1)
-  expect(data.games[0].study.ply).toBe(19)
+  expect(data.games[0].study.ply).toBe(3)
   expect(data.puzzles.length).toBeGreaterThan(0)
   await button(page, 'Reset').click()
   await page.getByPlaceholder('RESET').fill('RESET')
@@ -80,7 +84,7 @@ test('backup restores notes, progress, puzzles and engine output into an empty l
   await button(page, 'Restore').click()
   await button(page, 'Choose backup').click()
   await expect(page.getByRole('dialog')).toHaveCount(0)
-  expect(desktop.db.prepare("SELECT review->>'mode' AS mode FROM library").get()?.mode).toBe('Deep')
+  expect(desktop.db.prepare("SELECT review->>'mode' AS mode FROM library").get()?.mode).toBe('Standard')
   expect(desktop.db.prepare('SELECT count(*) AS n FROM training').get()?.n).toBe(data.puzzles.length)
   expect(
     desktop.db.prepare("SELECT data->>'offline' AS offline FROM preferences WHERE key='settings'").get()
@@ -92,6 +96,9 @@ test('backup restores notes, progress, puzzles and engine output into an empty l
 })
 
 test('an offline voice produces audio without a system speech service', async ({ page, desktop }) => {
+  await paste(page, gameA)
+  await expect(button(page, 'Start review')).toBeVisible({ timeout: 15000 })
+  await button(page, 'Start review').click()
   await page.evaluate(() => {
     Object.defineProperty(window, 'speechSynthesis', { value: undefined })
     const play = AudioBufferSourceNode.prototype.start
@@ -119,7 +126,7 @@ test('library can search, collect, pause, resume and review selected games', asy
     .fill(gameA + '\n\n' + gameB)
   await page.getByRole('switch', { name: 'Review imported games' }).click()
   await button(page, 'Open game').click()
-  await expect(page.getByText('3 saved games · 1 reviewed')).toBeVisible()
+  await expect(page.getByText('2 saved games · 0 reviewed')).toBeVisible()
   await page.getByRole('searchbox').fill('Turing')
   await page.getByRole('checkbox').first().check()
   await button(page, 'Edit collections').click()
@@ -147,7 +154,7 @@ test('library can search, collect, pause, resume and review selected games', asy
   await button(page, 'Resume').click()
   await expect(page.getByText('Your queue is empty.')).toBeVisible({ timeout: 15000 })
   expect(desktop.db.prepare('SELECT COUNT(*) AS n FROM library WHERE review IS NOT NULL').get()?.n).toBe(
-    3,
+    2,
   )
 })
 
@@ -155,6 +162,8 @@ test('analysis can play against the engine and export annotated PGN and PNG', as
   page,
   desktop,
 }) => {
+  await paste(page, gameA)
+  await expect(button(page, 'Start review')).toBeVisible({ timeout: 15000 })
   await button(page, 'Analyze').click()
   await page.keyboard.press('Home')
   await button(page, 'Play engine').click()
@@ -163,7 +172,7 @@ test('analysis can play against the engine and export annotated PGN and PNG', as
   await button(page, 'End').click()
   await button(page, 'Export').click()
   await page.getByText('Copy annotated PGN').click()
-  await expect.poll(() => desktop.clipboard).toContain('Brilliant')
+  await expect.poll(() => desktop.clipboard).toContain('Blunder')
   expect(desktop.clipboard).toContain('d4')
   await page.getByText('Game report', { exact: true }).click()
   await expect(page.getByText('Saved PNG')).toBeVisible()
@@ -173,5 +182,5 @@ test('analysis can play against the engine and export annotated PGN and PNG', as
 test('malformed imports stay out of the library', async ({ page, desktop }) => {
   await paste(page, '1.e4 junk *')
   await expect(page.getByRole('alert')).toContainText(/Unrecognized/)
-  expect(desktop.db.prepare('SELECT count(*) AS n FROM library').get()?.n).toBe(1)
+  expect(desktop.db.prepare('SELECT count(*) AS n FROM library').get()?.n).toBe(0)
 })

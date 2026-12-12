@@ -430,11 +430,7 @@ export function Workspace({ record }: { record: RecordGame }) {
         <div className="flex gap-3 items-center min-w-0">
           <h1>{isAnalysis ? 'Analysis' : 'Game review'}</h1>
           <button className="game-info" onClick={() => openModal('game')}>
-            {game.source === 'Example'
-              ? 'The Opera Game, 1858'
-              : game.eco
-                ? game.eco + ' · ' + game.opening
-                : game.event || game.opening}
+            {game.eco ? game.eco + ' · ' + game.opening : game.event || game.opening}
           </button>
         </div>
         <div className="flex items-center gap-2">

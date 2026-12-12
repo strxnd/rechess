@@ -497,7 +497,7 @@ export function HelpDialog() {
       <div className="facts">
         {[
           ['Import games', 'Ctrl / ⌘ + O'],
-          ['Review an example or game', 'Ctrl / ⌘ + 3'],
+          ['Review active game', 'Ctrl / ⌘ + 3'],
           ['Open section 1–7', 'Ctrl / ⌘ + 1–7'],
           ['Previous / next move', '←  →'],
           ['First / last move', 'Home  End'],

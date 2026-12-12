@@ -247,10 +247,8 @@ function importGame(parsed: PgnGame<PgnNodeData>, via?: Source, original?: strin
   })
   const timestamp = Date.parse(date.replaceAll('.', '-') + 'T' + (get('UTCTime') || '00:00:00') + 'Z')
   const id =
-    via === 'Example'
-      ? 'opera-1858'
-      : (lookup?.link ??
-        fingerprint([initial, get('White'), get('Black'), date, get('UTCTime'), path].join('|')))
+    lookup?.link ??
+    fingerprint([initial, get('White'), get('Black'), date, get('UTCTime'), path].join('|'))
   const game: Game = {
     id,
     source,

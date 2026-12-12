@@ -45,7 +45,6 @@ import {
   openGame,
   openModal,
   pauseQueue,
-  refresh,
   useApp,
 } from '../lib/store'
 import { ProgressMeter } from '../components/Review'
@@ -195,9 +194,7 @@ export function Home() {
               </div>
               <h2>
                 {last
-                  ? last.game.source === 'Example'
-                    ? 'The Opera Game'
-                    : last.game.white.name + ' vs ' + last.game.black.name
+                  ? last.game.white.name + ' vs ' + last.game.black.name
                   : 'Bring a game to the board'}
               </h2>
               <p>{last ? last.game.opening : 'Choose a PGN or import a game by username.'}</p>
@@ -275,32 +272,21 @@ export function Home() {
             ))}
           </div>
         ) : (
-          <ExampleEmpty />
+          <EmptyLibrary />
         )}
       </div>
     </div>
   )
 }
-function ExampleEmpty() {
+function EmptyLibrary() {
   return (
     <Empty
       title="Your library is empty"
-      text="Import a game or explore Paul Morphy’s 1858 miniature to try ReChess offline."
+      text="Import a game by PGN or username to get started."
       icon={Archive}
     >
-      <Button
-        variant="soft"
-        onClick={() =>
-          void db
-            .example()
-            .then(async (r) => {
-              await refresh()
-              await openGame(r.game.id)
-            })
-            .catch(fail)
-        }
-      >
-        Try an example game
+      <Button variant="soft" icon={Plus} onClick={() => openModal('import')}>
+        Import game
       </Button>
     </Empty>
   )
@@ -453,13 +439,7 @@ export function Library() {
         </div>
         {showFilters && (
           <div className="filter-grid card">
-            {selectFilter('source', 'All sources', [
-              'Chess.com',
-              'Lichess',
-              'PGN',
-              'Example',
-              'Position',
-            ])}
+            {selectFilter('source', 'All sources', ['Chess.com', 'Lichess', 'PGN', 'Position'])}
             {selectFilter('color', 'Either color', ['White', 'Black'])}
             {selectFilter('result', 'All results', ['Win', 'Loss', 'Draw', 'Study'])}
             {selectFilter('time', 'All speeds', [
@@ -559,7 +539,7 @@ export function Library() {
           )}
         </div>
         {!library.length ? (
-          <ExampleEmpty />
+          <EmptyLibrary />
         ) : !filtered.length ? (
           <Empty
             icon={Search}

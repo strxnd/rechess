@@ -69,7 +69,7 @@ function sql(text: string) {
   db ??= new DatabaseSync(database, { readOnly: true })
   return db.prepare(text).get()
 }
-const game = " FROM library WHERE id!='opera-1858'"
+const game = ' FROM library'
 async function start(path?: string) {
   const t = Date.now()
   child = spawn(app, path ? [path] : [], { env, stdio: ['ignore', 'inherit', 'inherit'] })
@@ -137,7 +137,7 @@ try {
       sql(
         "SELECT review->>'engine' engine,review->>'$.positions[2].lines[0].pv[0]' best,review->>'$.moves[2].grade' grade" +
           game +
-          ' AND review IS NOT NULL',
+          ' WHERE review IS NOT NULL',
       ),
     'Stockfish review',
   )
@@ -177,11 +177,9 @@ try {
   )
   await wait(1050)
   capture('reopened')
-  assert.equal(sql('SELECT count(*) AS n FROM library')?.n, 2)
+  assert.equal(sql('SELECT count(*) AS n FROM library')?.n, 1)
   assert.equal(
-    sql(
-      "SELECT count(*) AS n FROM training WHERE game_id!='opera-1858' AND json_extract(data,'$.attempts[0].correct')=1",
-    )?.n,
+    sql("SELECT count(*) AS n FROM training WHERE json_extract(data,'$.attempts[0].correct')=1")?.n,
     1,
   )
   assert.match(run('getwindowgeometry', '--shell', win), /WIDTH=1160/)

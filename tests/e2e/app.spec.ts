@@ -3,10 +3,17 @@ import { button, expect, move, paste, square, test } from './desktop'
 const short =
   '[Event "A fast checkmate"]\n[White "Ada"]\n[Black "Turing"]\n[Result "0-1"]\n\n1.f3 e5 2.g4 Qh4# 0-1'
 
+const blunder =
+  '[Event "A blunder"]\n[White "Ada"]\n[Black "Turing"]\n[Result "1-0"]\n\n1. e4 e5 2. Qh5 g6 3. Qxe5+ Qe7 4. Qxh8 1-0'
+
 test('guided review keeps board, key moments and saved progress in sync', async ({ page, desktop }) => {
+  await paste(page, blunder)
+  await expect(button(page, 'Start review')).toBeVisible({ timeout: 15000 })
+  await button(page, 'Moves').click()
+  await page.getByRole('button', { name: /2… g6/ }).click()
   const board = page.getByTestId('board')
   const first = await board.getAttribute('data-fen')
-  await expect(page.getByText('Brilliant', { exact: true })).toBeVisible()
+  await expect(page.getByText('Blunder', { exact: true })).toBeVisible()
   await button(page, 'Show line').click()
   await expect(board).not.toHaveAttribute('data-fen', first!)
   const stepOne = await board.getAttribute('data-fen')
@@ -29,7 +36,7 @@ test('guided review keeps board, key moments and saved progress in sync', async 
   await expect(button(page, 'Remove favorite')).toBeVisible()
   await button(page, 'Overview').click()
   await button(page, 'Full report').click()
-  await expect(page.getByRole('dialog')).toContainText('Paul Morphy')
+  await expect(page.getByRole('dialog')).toContainText('Ada')
 })
 
 test('a new PGN uses native Stockfish scores and persists a retry', async ({ page, desktop }) => {
@@ -45,9 +52,7 @@ test('a new PGN uses native Stockfish scores and persists a retry', async ({ pag
   await button(page, 'Try again').click()
   await button(page, 'Hint').click()
   const result = desktop.db
-    .prepare(
-      "SELECT review->>'$.positions[2].lines[0].pv[0]' AS best FROM library WHERE id!='opera-1858'",
-    )
+    .prepare("SELECT review->>'$.positions[2].lines[0].pv[0]' AS best FROM library")
     .get()
   await move(page, String(result?.best))
   await expect(page.getByText('Well played!')).toBeVisible()
@@ -55,26 +60,23 @@ test('a new PGN uses native Stockfish scores and persists a retry', async ({ pag
     .poll(
       () =>
         desktop.db
-          .prepare(
-            "SELECT COUNT(*) AS n FROM training WHERE game_id!='opera-1858' AND json_array_length(data,'$.attempts')=1",
-          )
+          .prepare("SELECT COUNT(*) AS n FROM training WHERE json_array_length(data,'$.attempts')=1")
           .get()?.n,
     )
     .toBe(1)
   await paste(page, short)
   await expect(page.getByText('Already in your library')).toBeVisible()
-  expect(desktop.db.prepare('SELECT COUNT(*) AS n FROM library').get()?.n).toBe(2)
+  expect(desktop.db.prepare('SELECT COUNT(*) AS n FROM library').get()?.n).toBe(1)
 })
 
 test('board input, opening explorer, comments and variations are connected', async ({
   page,
   desktop,
 }) => {
-  await button(page, 'Analyze').click()
-  await page.keyboard.press('Home')
+  await button(page, 'Analysis').click()
   await expect(page.locator('.pv').first()).toBeVisible()
   await button(page, 'Book').click()
-  await expect(page.locator('.explore-row').first()).toContainText('e4')
+  await expect(page.locator('.explore-row', { hasText: 'e4' }).first()).toBeVisible()
   await square(page, 'd2')
   await square(page, 'd4')
   await expect(button(page, 'Return to game')).toBeVisible()
@@ -102,6 +104,8 @@ test('FEN study allows underpromotion using a mouse', async ({ page, desktop }) 
 })
 
 test('practice records a revealed answer and traces it to the review', async ({ page, desktop }) => {
+  await paste(page, short)
+  await expect(button(page, 'Start review')).toBeVisible({ timeout: 15000 })
   await button(page, 'Practice').first().click()
   await button(page, 'Start practice').click()
   await button(page, 'Hint').click()
@@ -139,7 +143,7 @@ test('strict offline mode survives reload and leaves local PGN import available'
     )
     .toBe(1)
   await page.reload()
-  await expect(page.getByTestId('board')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Home' })).toBeVisible()
   await page.keyboard.press('Control+o')
   await expect(page.getByText('Paste a game or position')).toBeVisible()
   await button(page, 'Chess.com').click()

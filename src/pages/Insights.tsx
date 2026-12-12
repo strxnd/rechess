@@ -12,7 +12,7 @@ import {
 } from '../lib/model'
 import { winningSide, timeClass, dateLabel } from '../lib/chess'
 import { mean, round } from '../lib/scoring'
-import { fail, navigate, openGame, useApp, set } from '../lib/store'
+import { fail, navigate, openGame, openModal, useApp, set } from '../lib/store'
 import { lessons } from '../lib/training'
 import { Button, Empty, GradeIcon, Metrics, Segment, Modal } from '../components/UI'
 import { MatchName } from './Library'
@@ -440,7 +440,6 @@ export function Insights() {
     .filter(
       (g) =>
         g.length &&
-        (g.source !== 'Example' || source === 'Example') &&
         (source === 'All sources' || g.source === source) &&
         (side === 'Both colors' || g.color === side.toLowerCase()) &&
         (speed === 'All speeds' || timeClass(g.control) === speed),
@@ -467,7 +466,7 @@ export function Insights() {
         </div>
         <div className="practice-tools">
           <select value={source} onChange={(e) => setSource(e.target.value)} aria-label="Source">
-            {['All sources', 'Chess.com', 'Lichess', 'PGN', 'Example'].map((x) => (
+            {['All sources', 'Chess.com', 'Lichess', 'PGN'].map((x) => (
               <option key={x}>{x}</option>
             ))}
           </select>
@@ -486,21 +485,13 @@ export function Insights() {
           <Empty
             icon={ChartNoAxesCombined}
             title="No games in this selection"
-            text="Import your games to see personal statistics. The built-in example is excluded from your totals."
+            text="Import your games to see personal statistics."
           >
             <div className="actions">
-              <Button
-                onClick={() => {
-                  setSource('Example')
-                  filter('All speeds')
-                  color('Both colors')
-                }}
-              >
-                View example
+              <Button variant="primary" onClick={() => openModal('import')}>
+                Import game
               </Button>
-              <Button variant="primary" onClick={() => navigate('Library')}>
-                Library
-              </Button>
+              <Button onClick={() => navigate('Library')}>Library</Button>
             </div>
           </Empty>
         ) : tab === 'Overview' ? (

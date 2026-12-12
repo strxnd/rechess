@@ -1,19 +1,25 @@
 import { test, expect, button, move, paste } from './desktop'
 
+const sample =
+  '[Event "Study test"]\n[White "Ada"]\n[Black "Turing"]\n[Result "0-1"]\n\n1. f3 e5 2. g4 Qh4# 0-1'
+
 test('review filters and coach options adjust the active review', async ({ page, desktop }) => {
+  await paste(page, sample)
+  await expect(button(page, 'Start review')).toBeVisible({ timeout: 15000 })
+  await button(page, 'Start review').click()
   await button(page, 'Choose coach').click()
   await page.getByRole('button', { name: /^Analyst/ }).click()
   await button(page, 'Done').click()
   await expect(page.locator('.coach-copy')).toContainText('Expected score lost')
   await button(page, 'Filter moves').click()
   await button(page, 'White').click()
-  await page.getByLabel('Move classification').selectOption('Brilliant')
+  await page.getByLabel('Move classification').selectOption('Blunder')
   await button(page, 'Done').click()
-  await expect(page.locator('.move-row button')).toHaveCount(2)
+  await expect(page.locator('.move-row button')).toHaveCount(1)
   await page.locator('.move-row button').last().click()
-  await expect(page.locator('.coach-card')).toContainText('Rd8#')
+  await expect(page.locator('.coach-card')).toContainText('Blunder')
   await button(page, 'Why this grade?').click()
-  await expect(page.getByRole('dialog')).toContainText('Sound sacrifice')
+  await expect(page.getByRole('dialog')).toBeVisible()
   expect(desktop.requests).toHaveLength(0)
 })
 test('a saved variation, copied FEN and a new review all reflect the chosen path', async ({
@@ -33,12 +39,16 @@ test('a saved variation, copied FEN and a new review all reflect the chosen path
   await expect(page.getByTestId('board')).toHaveAttribute('data-fen', fen!)
   await button(page, 'Review line').click()
   await expect(button(page, 'Start review')).toBeVisible()
-  expect(desktop.db.prepare('SELECT count(*) AS n FROM library').get()?.n).toBe(3)
+  expect(desktop.db.prepare('SELECT count(*) AS n FROM library').get()?.n).toBe(2)
 })
 test('counterfactual threats have a separate evaluation and never change the game', async ({
   page,
   desktop,
 }) => {
+  await paste(page, sample)
+  await expect(button(page, 'Start review')).toBeVisible({ timeout: 15000 })
+  await button(page, 'Moves').click()
+  await page.getByRole('button', { name: /2\. g4/ }).click()
   await button(page, 'Analyze').click()
   const before = await page.getByTestId('board').getAttribute('data-fen')
   await button(page, 'Show opponent threats').click()
@@ -47,7 +57,7 @@ test('counterfactual threats have a separate evaluation and never change the gam
   await button(page, 'Back to analysis').click()
   await expect(page.locator('.pv').first()).toBeVisible()
   await expect(page.getByTestId('board')).toHaveAttribute('data-fen', before!)
-  expect(desktop.db.prepare("SELECT study->>'ply' AS ply FROM library").get()?.ply).toBe(19)
+  expect(desktop.db.prepare("SELECT study->>'ply' AS ply FROM library").get()?.ply).toBe(3)
 })
 test('a skill lesson validates moves and remembers completion', async ({ page, desktop }) => {
   await button(page, 'Insights').click()
@@ -84,14 +94,14 @@ test('resume an interrupted archive without fetching completed months', async ({
     const pgn = '[Link "' + url + '"]\n[White "Tourist"]\n\n1. d4 d5 1-0'
     return { body: JSON.stringify({ games: [{ url, pgn, rules: 'chess', end_time: 1 }] }) }
   }
-  await button(page, 'Import game').click()
+  await button(page, 'Import game').first().click()
   await page.getByPlaceholder('Your Chess.com username').fill('Tourist')
   await page.getByRole('switch', { name: 'Review imported games' }).click()
   await button(page, 'Import games').click()
   await expect(page.getByRole('alert')).toContainText('interrupted')
   await button(page, 'Cancel').click()
   await page.reload()
-  await button(page, 'Import game').click()
+  await button(page, 'Import game').first().click()
   await button(page, 'Resume').click()
   await expect(page.getByRole('heading', { name: 'Library' })).toBeVisible()
   expect(desktop.requests.filter((req) => req.kind === 'month').map((req) => req.month)).toEqual([
@@ -99,7 +109,7 @@ test('resume an interrupted archive without fetching completed months', async ({
     '2026/01',
     '2026/01',
   ])
-  expect(desktop.db.prepare('SELECT count(*) AS n FROM library').get()?.n).toBe(3)
+  expect(desktop.db.prepare('SELECT count(*) AS n FROM library').get()?.n).toBe(2)
 })
 test('bulk PGN import works in batches and skips duplicates', async ({ page, desktop }) => {
   const entries = Array.from(
@@ -114,6 +124,6 @@ test('bulk PGN import works in batches and skips duplicates', async ({ page, des
     .fill([...entries, entries[0]].join('\n\n'))
   await page.getByRole('switch', { name: 'Review imported games' }).click()
   await button(page, 'Open game').click()
-  await expect(page.getByText('301 saved games · 1 reviewed')).toBeVisible()
+  await expect(page.getByText('300 saved games · 0 reviewed')).toBeVisible()
   expect(desktop.db.prepare('SELECT COUNT(*) AS n FROM library WHERE review IS NULL').get()?.n).toBe(300)
 })

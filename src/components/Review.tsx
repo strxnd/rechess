@@ -373,9 +373,7 @@ function OpeningMoment({ record }: { record: Reviewed }) {
   const [show, open] = useState(false)
   const [lesson, choose] = useState<Skill>()
   const game = record.game
-  const past = library.filter(
-    (g) => g.id !== game.id && g.source !== 'Example' && g.opening === game.opening && g.result !== '*',
-  )
+  const past = library.filter((g) => g.id !== game.id && g.opening === game.opening && g.result !== '*')
   const wins = past.filter((g) => winningSide(g.result) === g.color).length
   const draws = past.filter((g) => g.result === '1/2-1/2').length
   return (
@@ -777,7 +775,7 @@ export function Overview({
   return (
     <>
       <div className="overview scroll">
-        <h3>{game.event && game.source === 'Example' ? game.event : game.opening}</h3>
+        <h3>{game.opening}</h3>
         <p>{feedback(game, review)}</p>
         <Graph game={game} review={review} ply={record.study.ply} onPly={go} />
         <Breakdown record={record} go={go} />

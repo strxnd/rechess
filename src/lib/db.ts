@@ -13,13 +13,10 @@ import {
   settingsSchema,
   reviewSchema,
   puzzleSchema,
-  evaluationSchema,
   modes,
 } from './model'
-import { buildReview, summarize } from './scoring'
+import { summarize } from './scoring'
 import { makePuzzles } from './training'
-import { opera } from './example'
-import values from '../data/example.json'
 
 const db = Database.get('sqlite:rechess.db')
 let writes = Promise.resolve()
@@ -180,23 +177,10 @@ export async function diskInfo() {
     )
   )[0]
 }
-export async function example() {
-  const record = readGames(opera, 'Example').games[0]
-  record.study.ply = 19
-  record.study.color = 'white'
-  record.review = buildReview(record.game, z.array(evaluationSchema).parse(values), 'Deep')
-  await addGames([record])
-  await syncPuzzles(record)
-  return record
-}
 export type Job = { id: string; mode: Mode }
 export async function openLibrary() {
   await invoke('safety_snapshot')
   await Database.load('sqlite:rechess.db')
-  if (!(await keyValue('initialized'))) {
-    await example()
-    await putKey('initialized', true)
-  }
   const settings = settingsSchema.parse((await keyValue('settings')) ?? {})
   const queue = z
     .array(z.object({ id: z.string(), mode: z.enum(modes) }))
@@ -211,7 +195,7 @@ const backupSchema = z.object({
     z.object({
       pgn: z.string(),
       archiveUrl: z.string().optional(),
-      source: z.enum(['Chess.com', 'Lichess', 'Example', 'PGN', 'Position']),
+      source: z.enum(['Chess.com', 'Lichess', 'PGN', 'Position']),
       added: z.number(),
       study: studySchema,
       review: reviewSchema.optional(),
@@ -295,7 +279,7 @@ export async function restore(text: string) {
 export async function wipe() {
   await exec('DELETE FROM library')
   await exec('DELETE FROM training')
-  await exec("DELETE FROM preferences WHERE key!='initialized'")
+  await exec('DELETE FROM preferences')
   await clearCache()
 }
 export async function openingHistory(fen: string) {
